@@ -41,3 +41,11 @@ generator = false
 [[project.extra.social]]
 icon = "fontawesome/brands/linkedin"
 link = "https://www.linkedin.com/in/lamtruongnguyen/"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github
+link = "https://github.com/nglatr"
+
+[[project.extra.social]]
+icon = "simple/TryHackMe"
+link = "https://tryhackme.com/p/nglatr"
