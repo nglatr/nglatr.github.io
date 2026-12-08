@@ -1,7 +1,7 @@
 [project]
-site_name = "Jan Kowalski — Security"
+site_name = "nglatr — Security"
 site_url = "https://nglatr.github.io"
-site_author = "Jan Kowalski"
+site_author = "nglatr"
 site_description = "Notatki, writeupy CTF oraz projekty z obszaru Cybersecurity."
 
 nav = [
@@ -37,3 +37,7 @@ features = [
 
 [project.extra]
 generator = false
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/lamtruongnguyen/"
