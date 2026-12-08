@@ -47,5 +47,5 @@ icon = "fontawesome/brands/github"
 link = "https://github.com/nglatr"
 
 [[project.extra.social]]
-icon = "simple/TryHackMe"
+icon = "simple/tryhackme"
 link = "https://tryhackme.com/p/nglatr"
