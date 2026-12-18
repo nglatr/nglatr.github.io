@@ -23,7 +23,6 @@
   let targetY = window.innerHeight / 2;
   let currentX = targetX;
   let currentY = targetY;
-  let rafId = null;
 
   function ensureOrb() {
     let el = document.getElementById("follow");
@@ -49,7 +48,7 @@
     currentY += (targetY - currentY) * 0.18;
     const half = el.offsetWidth / 2;
     el.style.transform = `translate3d(${currentX - half}px, ${currentY - half}px, 0)`;
-    rafId = requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
   }
 
   function initPage() {
@@ -66,7 +65,7 @@
       },
       { passive: true }
     );
-    rafId = requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
   }
 
   if (typeof document$ !== "undefined" && document$.subscribe) {
