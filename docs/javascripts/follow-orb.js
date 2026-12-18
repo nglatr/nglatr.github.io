@@ -59,7 +59,6 @@
     }
     currentX += (targetX - currentX) * FOLLOW_SPEED;
     currentY += (targetY - currentY) * FOLLOW_SPEED;
-    // Keep CSS `translate: -50% -50%` as the single centering transform
     orbEl.style.transform = `translate3d(${Math.round(currentX)}px, ${Math.round(currentY)}px, 0)`;
     rafId = requestAnimationFrame(tick);
   }

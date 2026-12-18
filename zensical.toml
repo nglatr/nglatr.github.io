@@ -6,6 +6,13 @@ site_description = "My notes and projects."
 
 nav = [
     { "Start" = "index.md" }
+    { "Projects" = [
+    { "Example" = "projects/example.md" }
+    ]},
+    { "Notes" = [
+        { "Example" = "notes/example.md" }
+    ]}
+
 ]
 
 extra_css = ["stylesheets/follow-orb.css"]
