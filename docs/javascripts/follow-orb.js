@@ -19,7 +19,6 @@
   const radii = [5, 8, 10, 15, 20, 25, 30];
   const textShadow = radii.map((r) => `0 0 ${r}px ${glow}`).join(", ");
 
-  // 1 = instant lock, 0.45 = snappy follow without runaway lag
   const FOLLOW_SPEED = 0.45;
 
   let orbEl = null;
@@ -36,9 +35,12 @@
       el = document.createElement("div");
       el.id = "follow";
       el.setAttribute("aria-hidden", "true");
-      // Put it as the first child of body so it sits behind main content layers
       document.body.prepend(el);
     }
+    el.classList.remove(
+      "one", "two", "three", "four", "five",
+      "six", "seven", "eight", "nine", "ten"
+    );
     el.classList.add(cls);
     orbEl = el;
     return el;
@@ -57,8 +59,8 @@
     }
     currentX += (targetX - currentX) * FOLLOW_SPEED;
     currentY += (targetY - currentY) * FOLLOW_SPEED;
-    // Exact pointer coords; CSS `translate: -50% -50%` handles centering once
-    orbEl.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+    // Keep CSS `translate: -50% -50%` as the single centering transform
+    orbEl.style.transform = `translate3d(${Math.round(currentX)}px, ${Math.round(currentY)}px, 0)`;
     rafId = requestAnimationFrame(tick);
   }
 
