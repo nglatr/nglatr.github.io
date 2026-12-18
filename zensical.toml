@@ -5,7 +5,7 @@ site_author = "nglatr"
 site_description = "My notes and projects."
 
 nav = [
-    { "Start" = "index.md" }
+    { "Start" = "index.md" },
     { "Projects" = [
     { "Example" = "projects/example.md" }
     ]},
