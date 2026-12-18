@@ -8,13 +8,8 @@ nav = [
     { "Start" = "index.md" }
 ]
 
-extra_javascript = [
-  "javascripts/extra.js",
-]
-
-extra_css = [
-  "stylesheets/extra.css",
-]
+extra_css = ["stylesheets/follow-orb.css"]
+extra_javascript = ["javascripts/follow-orb.js"]
 
 [project.theme]
 font = { text = "Inter", code = "JetBrains Mono" }

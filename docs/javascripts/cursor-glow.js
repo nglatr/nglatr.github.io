@@ -1,35 +1,79 @@
-console.log("Skrypt poświaty działa!");
+(() => {
+  if (window.__followOrbInitialized) return;
+  window.__followOrbInitialized = true;
 
-document.addEventListener("DOMContentLoaded", () => {
-  if (!window.matchMedia("(pointer: fine)").matches) return;
+  const palettes = [
+    ["one", "#9198e5"],
+    ["two", "#f64f59"],
+    ["three", "#ef8e38"],
+    ["four", "#6be585"],
+    ["five", "#FF0080"],
+    ["six", "#0575E6"],
+    ["seven", "#ACB6E5"],
+    ["eight", "#C779D0"],
+    ["nine", "#799F0C"],
+    ["ten", "#0b3866"],
+  ];
 
-  // Tworzymy element poświaty w locie
-  const glow = document.createElement("div");
-  glow.classList.add("cursor-glow");
-  document.body.appendChild(glow);
+  const [cls, glow] = palettes[Math.floor(Math.random() * palettes.length)];
+  const radii = [5, 8, 10, 15, 20, 25, 30];
+  const textShadow = radii.map((r) => `0 0 ${r}px ${glow}`).join(", ");
 
-  let mouseX = window.innerWidth / 2;
-  let mouseY = window.innerHeight / 2;
-  let currentX = mouseX;
-  let currentY = mouseY;
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let currentX = targetX;
+  let currentY = targetY;
+  let rafId = null;
 
-  // Śledzimy pozycję myszy
-  window.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
-
-  // Płynna animacja (pętla renderująca) z efektem opóźnienia
-  function animate() {
-    // 0.1 oznacza płynność (im mniejsza liczba, tym większy "poślizg" poświaty)
-    currentX += (mouseX - currentX) * 0.1;
-    currentY += (mouseY - currentY) * 0.1;
-
-    glow.style.left = `${currentX}px`;
-    glow.style.top = `${currentY}px`;
-
-    requestAnimationFrame(animate);
+  function ensureOrb() {
+    let el = document.getElementById("follow");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "follow";
+      el.setAttribute("aria-hidden", "true");
+      document.body.appendChild(el);
+    }
+    el.classList.add(cls);
+    return el;
   }
 
-  animate();
-});
+  function applyGlow() {
+    document.querySelectorAll(".shadow").forEach((node) => {
+      node.style.textShadow = textShadow;
+    });
+  }
+
+  function tick() {
+    const el = ensureOrb();
+    currentX += (targetX - currentX) * 0.18;
+    currentY += (targetY - currentY) * 0.18;
+    const half = el.offsetWidth / 2;
+    el.style.transform = `translate3d(${currentX - half}px, ${currentY - half}px, 0)`;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function initPage() {
+    ensureOrb();
+    applyGlow();
+  }
+
+  if (window.matchMedia("(pointer: fine)").matches) {
+    document.addEventListener(
+      "mousemove",
+      (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+      },
+      { passive: true }
+    );
+    rafId = requestAnimationFrame(tick);
+  }
+
+  if (typeof document$ !== "undefined" && document$.subscribe) {
+    document$.subscribe(initPage);
+  } else if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPage);
+  } else {
+    initPage();
+  }
+})();

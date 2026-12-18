@@ -1,0 +1,34 @@
+#follow {
+  z-index: 1;
+  height: 10rem;
+  width: 10rem;
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  transform: translate3d(calc(50vw - 5rem), calc(50vh - 5rem), 0);
+  scale: 1.5;
+  animation: follow-pulse 5s infinite;
+  will-change: transform, scale;
+}
+
+@keyframes follow-pulse {
+  0%, 100% { scale: 1; }
+  60% { scale: 1.5; }
+}
+
+#follow.one   { background: radial-gradient(closest-side, #e66465, #9198e5, transparent); }
+#follow.two   { background: radial-gradient(closest-side, #c471ed, #f64f59, transparent); }
+#follow.three { background: radial-gradient(closest-side, #108dc7, #ef8e38, transparent); }
+#follow.four  { background: radial-gradient(closest-side, #dd3e54, #6be585, transparent); }
+#follow.five  { background: radial-gradient(closest-side, #FF8C00, #FF0080, transparent); }
+#follow.six   { background: radial-gradient(closest-side, #00F260, #0575E6, transparent); }
+#follow.seven { background: radial-gradient(closest-side, #74ebd5, #ACB6E5, transparent); }
+#follow.eight { background: radial-gradient(closest-side, #FEAC5E, #C779D0, transparent); }
+#follow.nine  { background: radial-gradient(closest-side, #00416A, #799F0C, transparent); }
+#follow.ten   { background: radial-gradient(closest-side, #95f9c3, #0b3866, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  #follow { animation: none; }
+}
