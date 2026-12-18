@@ -19,6 +19,11 @@
   const radii = [5, 8, 10, 15, 20, 25, 30];
   const textShadow = radii.map((r) => `0 0 ${r}px ${glow}`).join(", ");
 
+  // Higher = tighter to cursor (1 = instant lock, 0.45 = snappy follow)
+  const FOLLOW_SPEED = 0.45;
+
+  let orbEl = null;
+  let hasMoved = false;
   let targetX = window.innerWidth / 2;
   let targetY = window.innerHeight / 2;
   let currentX = targetX;
@@ -33,6 +38,7 @@
       document.body.appendChild(el);
     }
     el.classList.add(cls);
+    orbEl = el;
     return el;
   }
 
@@ -43,11 +49,13 @@
   }
 
   function tick() {
-    const el = ensureOrb();
-    currentX += (targetX - currentX) * 0.18;
-    currentY += (targetY - currentY) * 0.18;
-    const half = el.offsetWidth / 2;
-    el.style.transform = `translate3d(${currentX - half}px, ${currentY - half}px, 0)`;
+    if (orbEl && orbEl.isConnected) {
+      currentX += (targetX - currentX) * FOLLOW_SPEED;
+      currentY += (targetY - currentY) * FOLLOW_SPEED;
+      const halfW = orbEl.offsetWidth / 2;
+      const halfH = orbEl.offsetHeight / 2;
+      orbEl.style.transform = `translate3d(${currentX - halfW}px, ${currentY - halfH}px, 0)`;
+    }
     requestAnimationFrame(tick);
   }
 
@@ -58,13 +66,19 @@
 
   if (window.matchMedia("(pointer: fine)").matches) {
     document.addEventListener(
-      "mousemove",
+      "pointermove",
       (e) => {
         targetX = e.clientX;
         targetY = e.clientY;
+        if (!hasMoved) {
+          currentX = targetX;
+          currentY = targetY;
+          hasMoved = true;
+        }
       },
       { passive: true }
     );
+    initPage();
     requestAnimationFrame(tick);
   }
 
@@ -72,7 +86,5 @@
     document$.subscribe(initPage);
   } else if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initPage);
-  } else {
-    initPage();
   }
 })();
