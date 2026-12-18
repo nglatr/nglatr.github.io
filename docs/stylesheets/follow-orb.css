@@ -36,10 +36,25 @@
 #follow.nine  { background: radial-gradient(closest-side, #00416A, #799F0C, transparent); }
 #follow.ten   { background: radial-gradient(closest-side, #95f9c3, #0b3866, transparent); }
 
+.md-main,
+.md-header,
+.md-footer,
+main,
+header,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  #follow { animation: none; scale: 1; }
+  #follow {
+    animation: none;
+    scale: 1;
+  }
 }
 
 @media (pointer: coarse) {
-  #follow { display: none; }
+  #follow {
+    display: none;
+  }
 }
