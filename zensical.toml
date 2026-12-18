@@ -1,18 +1,11 @@
 [project]
-site_name = "nglatr — Security"
+site_name = "nglatr notes"
 site_url = "https://nglatr.github.io"
 site_author = "nglatr"
-site_description = "Notatki, writeupy CTF oraz projekty z obszaru Cybersecurity."
+site_description = "My notes and projects."
 
 nav = [
-    { "Start" = "index.md" },
-    { "Projekty" = "projects.md" },
-    { "Writeups" = [
-        { "HTB: Example" = "writeups/thm-example.md" }
-    ]},
-    { "Notatki" = [
-        { "Nmap Cheatsheet" = "notes/nmap-cheatsheet.md" }
-    ]}
+    { "Start" = "index.md" }
 ]
 
 extra_javascript = [
