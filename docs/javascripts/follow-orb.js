@@ -19,11 +19,12 @@
   const radii = [5, 8, 10, 15, 20, 25, 30];
   const textShadow = radii.map((r) => `0 0 ${r}px ${glow}`).join(", ");
 
-  // Higher = tighter to cursor (1 = instant lock, 0.45 = snappy follow)
+  // 1 = instant lock, 0.45 = snappy follow without runaway lag
   const FOLLOW_SPEED = 0.45;
 
   let orbEl = null;
   let hasMoved = false;
+  let rafId = null;
   let targetX = window.innerWidth / 2;
   let targetY = window.innerHeight / 2;
   let currentX = targetX;
@@ -35,7 +36,8 @@
       el = document.createElement("div");
       el.id = "follow";
       el.setAttribute("aria-hidden", "true");
-      document.body.appendChild(el);
+      // Put it as the first child of body so it sits behind main content layers
+      document.body.prepend(el);
     }
     el.classList.add(cls);
     orbEl = el;
@@ -49,19 +51,27 @@
   }
 
   function tick() {
-    if (orbEl && orbEl.isConnected) {
-      currentX += (targetX - currentX) * FOLLOW_SPEED;
-      currentY += (targetY - currentY) * FOLLOW_SPEED;
-      const halfW = orbEl.offsetWidth / 2;
-      const halfH = orbEl.offsetHeight / 2;
-      orbEl.style.transform = `translate3d(${currentX - halfW}px, ${currentY - halfH}px, 0)`;
+    if (!orbEl || !orbEl.isConnected) {
+      rafId = null;
+      return;
     }
-    requestAnimationFrame(tick);
+    currentX += (targetX - currentX) * FOLLOW_SPEED;
+    currentY += (targetY - currentY) * FOLLOW_SPEED;
+    // Exact pointer coords; CSS `translate: -50% -50%` handles centering once
+    orbEl.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startLoop() {
+    if (rafId === null) {
+      rafId = requestAnimationFrame(tick);
+    }
   }
 
   function initPage() {
     ensureOrb();
     applyGlow();
+    startLoop();
   }
 
   if (window.matchMedia("(pointer: fine)").matches) {
@@ -75,11 +85,11 @@
           currentY = targetY;
           hasMoved = true;
         }
+        startLoop();
       },
       { passive: true }
     );
     initPage();
-    requestAnimationFrame(tick);
   }
 
   if (typeof document$ !== "undefined" && document$.subscribe) {
