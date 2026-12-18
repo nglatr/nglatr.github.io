@@ -37,14 +37,6 @@
       el.setAttribute("aria-hidden", "true");
       document.body.prepend(el);
     }
-
-    let inner = el.querySelector("#follow-orb");
-    if (!inner) {
-      inner = document.createElement("div");
-      inner.id = "follow-orb";
-      el.appendChild(inner);
-    }
-
     el.classList.remove(
       "one", "two", "three", "four", "five",
       "six", "seven", "eight", "nine", "ten"
@@ -67,7 +59,7 @@
     }
     currentX += (targetX - currentX) * FOLLOW_SPEED;
     currentY += (targetY - currentY) * FOLLOW_SPEED;
-    orbEl.style.transform = `translate3d(${Math.round(currentX)}px, ${Math.round(currentY)}px, 0) translate(-50%, -50%)`;
+    orbEl.style.transform = `translate3d(${Math.round(currentX)}px, ${Math.round(currentY)}px, 0)`;
     rafId = requestAnimationFrame(tick);
   }
 
